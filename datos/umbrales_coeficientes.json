@@ -1,0 +1,57 @@
+{
+    "estacion_Bizkaia": {
+        "umbrales": {
+            "THC": 11.999999999999975,
+            "THH": 12.699999999999973
+        },
+        "coeficientes": {
+            "constante": 25781.72665717403,
+            "pendiente_frio": 355.4881718237951,
+            "pendiente_calor": 281.48374083476
+        }
+    },
+    "estacion_Sevilla": {
+        "umbrales": {
+            "THC": 17.199999999999957,
+            "THH": 19.999999999999996
+        },
+        "coeficientes": {
+            "constante": 25266.976046347972,
+            "pendiente_frio": 467.91797152363097,
+            "pendiente_calor": 371.23285065624987
+        }
+    },
+    "estacion_Madrid": {
+        "umbrales": {
+            "THC": 15.599999999999962,
+            "THH": 18.399999999999952
+        },
+        "coeficientes": {
+            "constante": 25236.351128845385,
+            "pendiente_frio": 362.1967514603659,
+            "pendiente_calor": 365.851403817987
+        }
+    },
+    "estacion_Zaragoza": {
+        "umbrales": {
+            "THC": 13.59999999999997,
+            "THH": 16.39999999999996
+        },
+        "coeficientes": {
+            "constante": 25355.076122556955,
+            "pendiente_frio": 364.95132829179613,
+            "pendiente_calor": 360.3025826409536
+        }
+    },
+    "estacion_Barcelona": {
+        "umbrales": {
+            "THC": 14.799999999999965,
+            "THH": 17.899999999999956
+        },
+        "coeficientes": {
+            "constante": 25102.949492986216,
+            "pendiente_frio": 394.2326399747145,
+            "pendiente_calor": 459.680579428971
+        }
+    }
+}

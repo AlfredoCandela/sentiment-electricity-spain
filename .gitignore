@@ -1,0 +1,32 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Copyrighted raw press archives and private audit files (never commit)
+noticias_de_El Economista_*.csv
+cache_urls_*.csv
+*privado*.csv
+traducciones_en_privado.csv
+
+# Regenerable model binaries and script outputs
+double_ml/
+*.joblib
+resultados/
+
+# Development helpers and OS/IDE clutter
+contexto_proyecto.md
+docs_librerias_usadas.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

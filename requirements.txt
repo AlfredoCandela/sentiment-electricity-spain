@@ -1,0 +1,24 @@
+# Core econometric, ML, and validation environment (tested on Python 3.11)
+numpy==2.3.4
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.7.2
+statsmodels==0.14.6
+doubleml==0.11.2
+xgboost==3.1.2
+dieboldmariano==1.1.0
+joblib==1.5.2
+matplotlib==3.10.7
+pydantic==2.13.3
+
+# LLM clients (only required to re-run Scripts 02, 03, or 05)
+ollama==0.6.2
+google-genai==3.6.1
+
+# Automated test suite
+pytest>=8.0.0
+
+# only required to re-run Script 09 (local MarianMT translation + FinBERT)
+torch>=2.2.0
+transformers>=4.40.0
+sentencepiece>=0.2.0
