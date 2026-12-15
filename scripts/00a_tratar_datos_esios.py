@@ -1,5 +1,5 @@
 """
-Script 00a: Format raw hourly ESIOS/REData CSV files (wind, solar PV, spot price)
+Script 00a: Format raw hourly ESIOS/REData CSV files (wind, solar PV)
 into daily 24-hour matrices indexed by local Europe/Madrid date ('Fecha'),
 handling DST 25-hour days and linearly interpolating the April 28-29, 2025 blackout.
 """
@@ -18,7 +18,6 @@ CARPETA_GUARDAR = os.path.join(str(RAIZ_PROYECTO), 'datos')
 ARCHIVOS_TRATAR = (
     'GeneracionMedidaEolica',
     'GeneracionTRealSolarFotovoltaica',
-    'PrecioMercadoSPOTDiario',
 )
 DIA_APAGON_PARCIAL = date(2025, 4, 28)
 HORAS_APAGON_PARCIAL = range(12, 24)
