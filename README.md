@@ -59,6 +59,7 @@ sentiment-electricity-spain/
   * The complete stratified validation sample metadata and model annotations (`validacion_llm/formal_1000/muestra.csv`, `resultados_qwen.csv`, `resultados_gemini.csv`, and `resultados_finbert.csv`, without copyrighted text).
   * The exact Pydantic JSON schema, Spanish classification prompt, and few-shot labels (`src/esquema_llm.py`).
 * **Re-running LLM inference on a local press archive:** Researchers with lawful access to local annual CSV files named `noticias_de_El Economista_YYYY.csv` in the repository root (columns: `fecha, url, titulo, cuerpo`) can also re-execute Scripts `01`, `02`, `03`, `05`, and `09`.
+* **Obtaining the original press texts:** Researchers wishing to re-run the upstream LLM/FinBERT scoring scripts (`01`, `02`, `03`, `05`, and `09`) from scratch can retrieve the original articles through the canonical URLs included in `puntuaciones_qwen/` and `validacion_llm/formal_1000/muestra.csv`, the publisher's online archive (*El Economista*), or licensed press aggregators (e.g., Factiva).
 
 ---
 
