@@ -274,7 +274,7 @@ def exportar_grafico_barras_24h(
     horas = list(range(24))
     vals = np.asarray(valores, dtype=float)
 
-    fig, ax = plt.subplots(figsize=(12, 5.5))
+    fig, ax = plt.subplots(figsize=(9.0, 4.4))
     barras = ax.bar(horas, vals, color='#2b5c8f', edgecolor='#1d3e61', alpha=0.85, width=0.7, zorder=3)
 
     min_val = float(np.min(vals)) if len(vals) > 0 else 0.0
@@ -283,7 +283,7 @@ def exportar_grafico_barras_24h(
 
     for barra in barras:
         yval = barra.get_height()
-        offset = 4 if yval >= 0 else -4
+        offset = 5 if yval >= 0 else -5
         va = 'bottom' if yval >= 0 else 'top'
         ax.annotate(
             f'{yval:{fmt}}',
@@ -292,17 +292,18 @@ def exportar_grafico_barras_24h(
             textcoords='offset points',
             ha='center',
             va=va,
-            fontsize=9.5,
+            fontsize=10.5,
             color='#333333',
             rotation=45,
         )
 
-    ax.set_xlabel('Hour', fontsize=11, labelpad=10)
-    ax.set_ylabel(ylabel, fontsize=11, labelpad=10)
+    ax.set_xlabel('Hour', fontsize=13.0, labelpad=8)
+    ax.set_ylabel(ylabel, fontsize=13.0, labelpad=8)
     ax.set_xticks(horas)
+    ax.tick_params(axis='both', labelsize=12.0)
 
     y_inf = (min_val - rango * 0.14) if min_val < 0 else max(0.0, min_val - rango * 0.12)
-    y_sup = max_val + rango * 0.18
+    y_sup = max_val + rango * 0.25
     ax.set_ylim(y_inf, y_sup)
     if y_inf < 0 < y_sup:
         ax.axhline(0.0, color='#333333', linewidth=1.0, zorder=2)
@@ -314,18 +315,22 @@ def exportar_grafico_barras_24h(
 
     return _guardar_figura(fig, carpeta_salida, nombre_archivo)
 
-
 def exportar_grafico_lp_bidireccional(
     df_dir_a: pd.DataFrame,
     df_dir_b: pd.DataFrame,
     carpeta_salida: str,
     nombre_archivo: str = 'lp_bidireccional_horizontes',
 ) -> dict[str, str]:
-    """Figura comparativa de 2 paneles: Dir. A (Demanda -> Prensa) vs. Dir. B (Prensa -> Demanda)."""
-    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.2))
+    """Figura comparativa de 2 paneles lado a lado: Dir. A (Demanda -> Prensa) vs. Dir. B (Prensa -> Demanda)."""
+    fig, axes = plt.subplots(
+        1,
+        2,
+        figsize=(10.8, 5.5),
+        gridspec_kw={'width_ratios': [1.38, 1.0]},
+    )
 
     # Panel (a): Demand -> Press
-    labels_a = [h[4] for h in HORIZONTES_LP_DEM_A_PRENSA]
+    labels_a = [h[4].replace('\n', ' ') for h in HORIZONTES_LP_DEM_A_PRENSA]
     x_a = np.arange(len(labels_a))
     betas_a = df_dir_a['Beta_24hAvg'].to_numpy(dtype=float)
     ses_a = df_dir_a['SE_24hAvg'].to_numpy(dtype=float)
@@ -348,18 +353,28 @@ def exportar_grafico_lp_bidireccional(
             fmt='o',
             color=color,
             capsize=4,
-            markersize=6.5,
-            linewidth=1.6,
+            markersize=7,
+            linewidth=1.7,
             zorder=3,
         )
     axes[0].set_xticks(x_a)
-    axes[0].set_xticklabels(labels_a, fontsize=8.8)
-    axes[0].set_title(r'(a) Electricity Demand $\rightarrow$ Economic Press Sentiment', fontsize=11)
-    axes[0].set_ylabel(r'Impulse response $\hat{\beta}$ (SP per +1 GWh, 95% HAC CI)', fontsize=10)
+    axes[0].set_xticklabels(
+        labels_a,
+        fontsize=13.5,
+        rotation=40,
+        ha='right',
+        rotation_mode='anchor',
+    )
+    axes[0].tick_params(axis='y', labelsize=14.5)
+    axes[0].set_xlabel('(a)', fontsize=16.5, labelpad=8)
+    axes[0].set_ylabel(
+        r'Impulse response $\hat{\beta}$' + '\n(SP per +1 GWh, 95% HAC CI)',
+        fontsize=15.5,
+    )
     axes[0].grid(axis='y', linestyle='--', alpha=0.45, zorder=0)
 
     # Panel (b): Press -> Demand
-    labels_b = [h[3] for h in HORIZONTES_LP_PRENSA_A_DEM]
+    labels_b = [h[3].replace('\n', ' ') for h in HORIZONTES_LP_PRENSA_A_DEM]
     x_b = np.arange(len(labels_b))
     thetas_b = df_dir_b['Th_24hAvg'].to_numpy(dtype=float)
     ses_b = df_dir_b['SE_24hAvg'].to_numpy(dtype=float)
@@ -375,19 +390,29 @@ def exportar_grafico_lp_bidireccional(
             fmt='s',
             color=color,
             capsize=4,
-            markersize=6.5,
-            linewidth=1.6,
+            markersize=7,
+            linewidth=1.7,
             zorder=3,
         )
     axes[1].set_xticks(x_b)
-    axes[1].set_xticklabels(labels_b, fontsize=8.8)
-    axes[1].set_title(r'(b) Economic Press Sentiment $\rightarrow$ Electricity Demand', fontsize=11)
-    axes[1].set_ylabel(r'Impulse response $\hat{\theta}$ (MWh per SP, 95% HAC CI)', fontsize=10)
+    axes[1].set_xticklabels(
+        labels_b,
+        fontsize=13.5,
+        rotation=40,
+        ha='right',
+        rotation_mode='anchor',
+    )
+    axes[1].tick_params(axis='y', labelsize=14.5)
+    axes[1].set_xlabel('(b)', fontsize=16.5, labelpad=8)
+    axes[1].set_ylabel(
+        r'Impulse response $\hat{\theta}$' + '\n(MWh per SP, 95% HAC CI)',
+        fontsize=15.5,
+    )
     axes[1].grid(axis='y', linestyle='--', alpha=0.45, zorder=0)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=2.0)
+    fig.align_xlabels(axes)
     return _guardar_figura(fig, carpeta_salida, nombre_archivo)
-
 
 def exportar_grafico_estabilidad_anual_loyo(
     df_anual: pd.DataFrame,
@@ -403,7 +428,7 @@ def exportar_grafico_estabilidad_anual_loyo(
     anios = sorted(df_anual['Anio'].unique().tolist())
     x = np.arange(len(anios))
 
-    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.6), sharey=True)
     for hor_key, hor_lbl, color, marker, dx in horizontes_plot:
         sub_a = df_anual[df_anual['Horizonte'] == hor_key].sort_values('Anio')
         sub_l = df_loyo[df_loyo['Horizonte'] == hor_key].copy()
@@ -417,8 +442,8 @@ def exportar_grafico_estabilidad_anual_loyo(
             fmt=marker,
             color=color,
             capsize=4,
-            markersize=6,
-            linewidth=1.5,
+            markersize=6.5,
+            linewidth=1.6,
             label=hor_lbl,
             zorder=3,
         )
@@ -429,25 +454,27 @@ def exportar_grafico_estabilidad_anual_loyo(
             fmt=marker,
             color=color,
             capsize=4,
-            markersize=6,
-            linewidth=1.5,
+            markersize=6.5,
+            linewidth=1.6,
             label=hor_lbl,
             zorder=3,
         )
 
-    for ax_i, titulo, xlabels in [
-        (axes[0], '(a) Year-by-Year Estimates', [str(a) for a in anios]),
-        (axes[1], '(b) Leave-One-Year-Out (LOYO)', [f'Excl. {a}' for a in anios]),
+    for ax_i, etiqueta_panel, xlabels in [
+        (axes[0], '(a)', [str(a) for a in anios]),
+        (axes[1], '(b)', [f'Excl.\n{a}' for a in anios]),
     ]:
         ax_i.axhline(0.0, color='black', linewidth=1.0, linestyle='--', zorder=2)
         ax_i.set_xticks(x)
-        ax_i.set_xticklabels(xlabels, fontsize=9.5)
-        ax_i.set_title(titulo, fontsize=11)
+        ax_i.set_xticklabels(xlabels, fontsize=14.0)
+        ax_i.tick_params(axis='y', labelsize=14.0)
+        ax_i.set_xlabel(etiqueta_panel, fontsize=16.0, labelpad=8)
         ax_i.grid(axis='y', linestyle='--', alpha=0.45, zorder=0)
-        ax_i.legend(loc='best', fontsize=9.5)
 
-    axes[0].set_ylabel(r'$\hat{\beta}$ (SP per +1 GWh, 95% HAC CI)', fontsize=10.5)
-    fig.tight_layout()
+    axes[1].legend(loc='upper right', fontsize=13.0)
+    axes[0].set_ylabel(r'$\hat{\beta}$' + '\n(SP per +1 GWh, 95% HAC CI)', fontsize=15.0)
+    fig.tight_layout(w_pad=1.8)
+    fig.align_xlabels(axes)
     return _guardar_figura(fig, carpeta_salida, nombre_archivo)
 
 

@@ -41,6 +41,11 @@ from src.config import (
 from src.io_datos import guardar_paquete_resultados
 from src.metricas_validacion import lin_ccc, safe_pearsonr, safe_spearmanr
 
+# Estilo tipográfico de publicación (Times New Roman / serif)
+plt.rcParams['font.family'] = 'serif'
+plt.rcParams['font.serif'] = ['Times New Roman', 'DejaVu Serif']
+plt.rcParams['mathtext.fontset'] = 'stix'
+
 # -------------------- CONFIGURACIÓN DE EJECUCIÓN -------------------- #
 FECHA_INICIO_SALIDA = FECHA_INICIO_VALIDACION  # '2019-01-01' (ventana 45d arranca el 2018-11-17)
 FECHA_FIN_SALIDA = FECHA_FIN_VALIDACION        # '2025-12-31'
@@ -198,7 +203,6 @@ def exportar_serie_diaria(df_series: pd.DataFrame, ruta_csv: str) -> None:
     df_exp.insert(0, 'Fecha', df_exp.index.strftime('%Y-%m-%d'))
     df_exp.to_csv(ruta_csv, index=False, sep=',', encoding='utf-8', quoting=1)
 
-
 def graficar_comparativa(
     df_eleg: pd.DataFrame,
     df_glob: pd.DataFrame,
@@ -207,24 +211,17 @@ def graficar_comparativa(
     col = f'media_sentimiento_{VENTANA_GRAFICO}'
     s_el = df_eleg[col]
     s_gl = df_glob[col]
-    r_val, _ = safe_pearsonr(s_el.values, s_gl.values)
-    rho_val, _ = safe_spearmanr(s_el.values, s_gl.values)
 
     os.makedirs(carpeta_salida, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(13.0, 5.2))
-    ax.plot(s_el.index, s_el.values, color='#2b5c8f', linewidth=1.7, label='Principal: Eligible articles only')
-    ax.plot(s_gl.index, s_gl.values, color='#C75B12', linewidth=1.5, alpha=0.85, linestyle='--', label='Robustness: All articles (non-eligible = 0)')
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    ax.plot(s_el.index, s_el.values, color='#2b5c8f', linewidth=1.6, label='Principal: Eligible articles only')
+    ax.plot(s_gl.index, s_gl.values, color='#C75B12', linewidth=1.4, alpha=0.85, linestyle='--', label='Robustness: All articles (non-eligible = 0)')
     ax.axhline(0.0, color='#444444', linewidth=0.9, linestyle=':')
     ax.grid(True, linestyle=':', alpha=0.5)
-    ax.set_xlabel('Date', fontsize=10.5)
-    ax.set_ylabel(f'Economic Sentiment Index ({VENTANA_GRAFICO})', fontsize=10.5)
-    ax.set_title(
-        f'Spanish Economic News Sentiment ({FECHA_INICIO_SALIDA} to {FECHA_FIN_SALIDA}) | '
-        f'Pearson r = {r_val:.3f}, Spearman rho = {rho_val:.3f}',
-        fontsize=11,
-        fontweight='bold',
-    )
-    ax.legend(loc='best', fontsize=9.5)
+    ax.set_xlabel('Date', fontsize=12.5, labelpad=8)
+    ax.set_ylabel('Economic Sentiment Index\n(30-day MA, SP)', fontsize=12.5, labelpad=8)
+    ax.tick_params(axis='both', labelsize=11.5)
+    ax.legend(loc='best', fontsize=11.0)
     fig.tight_layout()
 
     ruta_svg = os.path.join(carpeta_salida, 'comparativa_elegibles_vs_global.svg')
@@ -235,7 +232,6 @@ def graficar_comparativa(
         plt.show()
     plt.close(fig)
     return {'svg': ruta_svg, 'png': ruta_png}
-
 
 def main() -> None:
     os.makedirs(CARPETA_SERIES_SENTIMIENTO, exist_ok=True)
