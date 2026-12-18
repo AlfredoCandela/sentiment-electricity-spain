@@ -47,6 +47,7 @@ from src.leer_csv_con_fechas import leer_csv_con_fechas
 plt.rcParams['font.family'] = 'serif'
 plt.rcParams['font.serif'] = ['Times New Roman', 'DejaVu Serif']
 plt.rcParams['mathtext.fontset'] = 'stix'
+plt.rcParams['pdf.fonttype'] = 42
 
 # -------------------- CONFIGURACIÓN DE EJECUCIÓN -------------------- #
 VARIANTE_SENTIMIENTO = 'ambas'                    # Opciones: 'principal', 'robustez', 'ambas'
@@ -251,17 +252,18 @@ def _detectar_desfase_diario(s_diario: pd.Series, s_mensual: pd.Series) -> int:
     r_shift1 = s_diario.shift(1).rolling(30, min_periods=15).mean().corr(s_mensual)
     return -1 if r_misma >= r_shift1 else 0
 
-
 def _guardar_figura(fig: plt.Figure, carpeta_salida: str, nombre_archivo: str) -> dict[str, str]:
     os.makedirs(carpeta_salida, exist_ok=True)
     ruta_svg = os.path.join(carpeta_salida, f'{nombre_archivo}.svg')
     ruta_png = os.path.join(carpeta_salida, f'{nombre_archivo}.png')
+    ruta_pdf = os.path.join(carpeta_salida, f'{nombre_archivo}.pdf')
     fig.savefig(ruta_svg, format='svg', bbox_inches='tight', transparent=False, dpi=300)
     fig.savefig(ruta_png, format='png', bbox_inches='tight', transparent=False, dpi=300)
+    fig.savefig(ruta_pdf, format='pdf', bbox_inches='tight', transparent=False, dpi=300)
     if MOSTRAR_FIGS:
         plt.show()
     plt.close(fig)
-    return {'svg': ruta_svg, 'png': ruta_png}
+    return {'svg': ruta_svg, 'png': ruta_png, 'pdf': ruta_pdf}
 
 
 def exportar_grafico_barras_24h(

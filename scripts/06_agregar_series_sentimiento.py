@@ -45,6 +45,7 @@ from src.metricas_validacion import lin_ccc, safe_pearsonr, safe_spearmanr
 plt.rcParams['font.family'] = 'serif'
 plt.rcParams['font.serif'] = ['Times New Roman', 'DejaVu Serif']
 plt.rcParams['mathtext.fontset'] = 'stix'
+plt.rcParams['pdf.fonttype'] = 42
 
 # -------------------- CONFIGURACIÓN DE EJECUCIÓN -------------------- #
 FECHA_INICIO_SALIDA = FECHA_INICIO_VALIDACION  # '2019-01-01' (ventana 45d arranca el 2018-11-17)
@@ -226,12 +227,14 @@ def graficar_comparativa(
 
     ruta_svg = os.path.join(carpeta_salida, 'comparativa_elegibles_vs_global.svg')
     ruta_png = os.path.join(carpeta_salida, 'comparativa_elegibles_vs_global.png')
+    ruta_pdf = os.path.join(carpeta_salida, 'comparativa_elegibles_vs_global.pdf')
     fig.savefig(ruta_svg, format='svg', bbox_inches='tight', dpi=300)
     fig.savefig(ruta_png, format='png', bbox_inches='tight', dpi=300)
+    fig.savefig(ruta_pdf, format='pdf', bbox_inches='tight', dpi=300)
     if MOSTRAR_FIGS:
         plt.show()
     plt.close(fig)
-    return {'svg': ruta_svg, 'png': ruta_png}
+    return {'svg': ruta_svg, 'png': ruta_png, 'pdf': ruta_pdf}
 
 def main() -> None:
     os.makedirs(CARPETA_SERIES_SENTIMIENTO, exist_ok=True)
